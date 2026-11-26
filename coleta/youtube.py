@@ -3,9 +3,9 @@
 
 Só leitura, pela YouTube Data API v3 com os tokens das lives (yt-pubx).
 Autorizado pelo Nei em 07/11/2026 ("olhar semanalmente o que publicamos nos canais do YouTube pelo lives").
-Não usa a YouTube Analytics API (sem escopo, não autorizada). Nunca imprime credenciais.
+Nêo usa a YouTube Analytics API (sem escopo, nêo autorizada). Nunca imprime credenciais.
 
-Saída: dados/youtube/AAAA-MM-DD.jsonl — uma linha por vídeo (canal, id, data, título, duração, tipo, views, likes, comentários).
+Saída: dados/youtube/AAAA-MM-DD.jsonl — uma linha por vídeo (canal, id, data, título, duraçêo, tipo, views, likes, comentários).
 """
 import json, os, re, subprocess, sys, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -79,7 +79,7 @@ def main():
     so = sys.argv[1:]  # opcional: só alguns canais
     cfg = json.load(open(CONFIG))['canais']
     desde = (datetime.now(timezone.utc) - timedelta(days=DIAS)).strftime('%Y-%m-%dT%H:%M:%SZ')
-    sufixo = ('-' + '-'.join(so)) if so else ''  # coleta parcial não sobrescreve a completa do dia
+    sufixo = ('-' + '-'.join(so)) if so else ''  # coleta parcial nêo sobrescreve a completa do dia
     saida = os.path.join(RAIZ, 'dados', 'youtube', f'{date.today().isoformat()}{sufixo}.jsonl')
     os.makedirs(os.path.dirname(saida), exist_ok=True)
     total, erros = 0, []
@@ -98,7 +98,7 @@ def main():
                     f.write(json.dumps(l, ensure_ascii=False) + '\n')
                 total += len(linhas)
                 print(f'ok {nome}: {canal["inscritos"]} inscritos, {len(linhas)} vídeos em {DIAS} dias')
-            except Exception as e:  # um canal com problema não derruba a coleta
+            except Exception as e:  # um canal com problema nêo derruba a coleta
                 erros.append(f'{nome}: {type(e).__name__}: {str(e)[:120]}')
     for e in erros:
         print('ERRO', e)

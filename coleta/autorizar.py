@@ -40,12 +40,12 @@ def main():
     while 'v' not in codigo:
         srv.handle_request()
     if not codigo['v']:
-        sys.exit('O Google não devolveu o código (autorização recusada?).')
+        sys.exit('O Google nêo devolveu o código (autorizaçêo recusada?).')
     corpo = urllib.parse.urlencode({'code': codigo['v'], 'client_id': cid, 'client_secret': csec,
                                     'redirect_uri': redir, 'grant_type': 'authorization_code'}).encode()
     tok = json.loads(urllib.request.urlopen('https://oauth2.googleapis.com/token', data=corpo, timeout=60).read())
     if 'refresh_token' not in tok:
-        sys.exit('O Google não devolveu refresh_token. Rode de novo.')
+        sys.exit('O Google nêo devolveu refresh_token. Rode de novo.')
     saida = os.path.expanduser(sys.argv[2])
     with open(saida, 'w') as f:
         json.dump({'client_id': cid, 'client_secret': csec, 'refresh_token': tok['refresh_token']}, f)

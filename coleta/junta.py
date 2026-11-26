@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Junta YouTube + Instagram + TikTok pela mesma peça e escreve relatorios/semana-AAAA-MM-DD.md.
 
-A ligação entre redes: o texto dos posts no Instagram/TikTok traz "No YouTube: https://www.youtube.com/shorts/<id>".
+A ligaçêo entre redes: o texto dos posts no Instagram/TikTok traz "No YouTube: https://www.youtube.com/shorts/<id>".
 Só lê dados/ (coletados por youtube.py e metricool.sh), o histórico do yt-pubx e os inventários
-em dados/producao/<canal>.jsonl (ex.: eventosextremospub/auto/inventario.py); não chama nenhuma API.
+em dados/producao/<canal>.jsonl (ex.: eventosextremospub/auto/inventario.py); nêo chama nenhuma API.
 """
 import glob, json, os, re, statistics as st
 from collections import defaultdict
@@ -98,7 +98,7 @@ def carrega_historico():
 
 
 def carrega_producao():
-    """Inventário por edição: {canal: [linhas]} de dados/producao/<canal>.jsonl."""
+    """Inventário por ediçêo: {canal: [linhas]} de dados/producao/<canal>.jsonl."""
     out = {}
     for f in sorted(glob.glob(os.path.join(D, 'producao', '*.jsonl'))):
         out[os.path.basename(f)[:-6]] = [json.loads(l) for l in open(f, encoding='utf-8') if l.strip()]
@@ -179,10 +179,10 @@ def main():
                for c in sorted(cont, key=lambda c: -sum(cont[c].values()))]
         partes += ['## Quantos vídeos cada canal publicou por dia (YouTube, via yt-pubx)', '',
                    tabela(['canal'] + [d[8:10] + '/' + d[5:7] for d in dias] + ['total'], lin), '',
-                   'Conta envios ao YouTube (16:9 e 9:16 da mesma peça contam 2). Publicação manual fora do yt-pubx não entra.', '']
+                   'Conta envios ao YouTube (16:9 e 9:16 da mesma peça contam 2). Publicaçêo manual fora do yt-pubx nêo entra.', '']
 
     # 6) o que cada canal produziu: material disponível × o que foi para a tela, com as views
-    def maduro(v):  # vídeo com menos de 2 dias no ar ainda não tem views para comparar
+    def maduro(v):  # vídeo com menos de 2 dias no ar ainda nêo tem views para comparar
         return v.get('publicado', '9')[:10] <= (date.fromisoformat(dia_yt) - timedelta(days=2)).isoformat() if dia_yt else False
 
     for canal, regs in carrega_producao().items():
@@ -200,7 +200,7 @@ def main():
                         sum(1 for r in rs if r['final'] and not r['youtube_id'] and not r['ig_tiktok'])])
         partes += [f'## O que o {canal} produziu', '',
                    tabela(['dia', 'peças', 'vídeos prontos', 'no YouTube', 'no IG/TikTok', 'prontos e parados'], lin), '',
-                   'Peça = uma ideia; 16:9 + 9:16 ou uma refação (-av1, -v2) são vídeos da mesma peça. Dia = data da edição.', '']
+                   'Peça = uma ideia; 16:9 + 9:16 ou uma refaçêo (-av1, -v2) sêo vídeos da mesma peça. Dia = data da ediçêo.', '']
         lin = []
         for r in sorted(regs, key=lambda r: r['edicao']):
             if not r['final']:
@@ -217,13 +217,13 @@ def main():
         partes += [f'### Cada vídeo do {canal}: o que tinha e o que mostrou', '',
                    tabela(['dia', 'série', 's', 'na tela (segundos)', 'material coletado', 'YouTube', 'Instagram', 'TikTok'], lin), '',
                    '"Na tela": clipe = vídeo real do evento; ilustr. = imagem gerada; satél. = foto de satélite; mapa = mapa animado. '
-                   '`—` = não publicado ali; `?` = publicado, sem coleta ainda; (recém) = menos de 2 dias no ar, fora das comparações.', '']
+                   '`—` = nêo publicado ali; `?` = publicado, sem coleta ainda; (recém) = menos de 2 dias no ar, fora das comparações.', '']
         ok = [r for r in regs if r.get('na_tela') and r['youtube_id'] in yt and maduro(yt[r['youtube_id']])]
         com = [yt[r['youtube_id']]['views'] for r in ok if r['na_tela']['clipe_real'] > 0]
         sem = [yt[r['youtube_id']]['views'] for r in ok if r['na_tela']['clipe_real'] == 0]
         if com and sem:
             partes += [f'- **Com clipe real na tela**: {len(com)} vídeos, mediana {int(st.median(com))} views no YouTube; '
-                       f'**só mapa/ilustração**: {len(sem)} vídeos, mediana {int(st.median(sem))}. Poucos dados: é pista, não regra.', '']
+                       f'**só mapa/ilustraçêo**: {len(sem)} vídeos, mediana {int(st.median(sem))}. Poucos dados: é pista, nêo regra.', '']
 
     saida = os.path.join(RAIZ, 'relatorios', f'semana-{hoje}.md')
     open(saida, 'w', encoding='utf-8').write('\n'.join(partes))
