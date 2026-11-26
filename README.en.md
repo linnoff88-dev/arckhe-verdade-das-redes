@@ -1,20 +1,20 @@
 # The truth about social media
 
-[![The truth about social media](guia/assets/banner-en.jpg)](https://inematds.github.io/verdade-das-redes/guia/en/)
+[![The truth about social media](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## What it is
 
-The truth about social media is an open study that brings together the real numbers from INEMA’s channels on YouTube, Instagram, and TikTok. It’s for people who create content and want to know what actually works, based on data rather than a guru’s promises. A bot collects the numbers every day and every week, matches the same piece of content across the three platforms, and generates a report. If you just want to learn, read the findings; to run it on your own channels, you’ll need Python and access to your own accounts.
+The truth about social media is an open study that brings together the real numbers from ARCKHÉ’s channels on YouTube, Instagram, and TikTok. It’s for people who create content and want to know what actually works, based on data rather than a guru’s promises. A bot collects the numbers every day and every week, matches the same piece of content across the three platforms, and generates a report. If you just want to learn, read the findings; to run it on your own channels, you’ll need Python and access to your own accounts.
 
 ## 📖 User guide
 
-Full guide (landing page + step-by-step instructions): **https://inematds.github.io/verdade-das-redes/guia/en/**
+Full guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
 
 ---
 
-Real data from 17 YouTube channels and INEMA’s Instagram and TikTok accounts, collected daily and weekly
+Real data from 17 YouTube channels and ARCKHÉ’s Instagram and TikTok accounts, collected daily and weekly
 to find out **what actually works** on social media. No formulas, no gurus, no “celebrity playbooks”: numbers with dates,
 including the failures.
 
@@ -34,19 +34,19 @@ Full report: [relatorios/2026-11-07.md](relatorios/2026-11-07.md) (in Portuguese
 
 | # | Step | Command | Who |
 |---|---|---|---|
-| 1 | Daily Instagram and TikTok collection (3 Metricool brands, 14-day window, one snapshot per day) | `coleta/metricool.sh` | ⚙️ `verdade-metricool` timer 06:30 → 🤖 `claude -p` with the `metricool-inematds` connector |
+| 1 | Daily Instagram and TikTok collection (3 Metricool brands, 14-day window, one snapshot per day) | `coleta/metricool.sh` | ⚙️ `verdade-metricool` timer 06:30 → 🤖 `claude -p` with the `metricool-linnoff88-dev` connector |
 | 2 | Weekly YouTube collection (everything the channels published in the last 60 days, with views, likes, and comments) | `coleta/youtube.py` | ⚙️ `verdade-youtube` timer Monday 07:00 |
 | 3 | Inventory of what each channel produced: videos per day, collected material (photos, clips, satellite imagery), and what appeared on screen (seconds of real footage, illustrations, maps) | `~/projetos/eventosextremospub/auto/inventario.py > dados/producao/eventosextremos.jsonl` | ⚙️ runs at the end of step 2 |
 | 4 | Match platforms by the same piece of content (the Instagram/TikTok text includes the YouTube link) and compile the week’s numbers | `coleta/junta.py` | ⚙️ runs at the end of step 2 |
 | 5 | Read the numbers and record confirmed rules and hypotheses | `relatorios/AAAA-MM-DD.md` | 🧠 session with Nei |
 | 6 | Start or close a test (e.g., ≤ 4 shorts per day), with start and end dates | `testes.md` | 🧠 session with Nei |
-| 7 | Turn it into content: the week’s “The truth about social media” (carousel, video, INEMA.VIBE topic) | video/carousel skills | 🧠 + 🤖 |
+| 7 | Turn it into content: the week’s “The truth about social media” (carousel, video, ARCKHÉ.VIBE topic) | video/carousel skills | 🧠 + 🤖 |
 
 ## Sources and limitations
 
 - **YouTube**: YouTube Data API v3, read-only, using the livestream tokens from `yt-pubx`. Retention, traffic sources, and CTR are **not** included
   (they require the YouTube Analytics API, which the tokens are not scoped for).
-- **Instagram and TikTok**: Metricool (the `metricool-inematds` connector): inema.tds, eventosextremos, and FTD (inema.tech) brands.
+- **Instagram and TikTok**: Metricool (the `metricool-linnoff88-dev` connector): ARCKHÉ.tds, eventosextremos, and FTD (ARCKHÉ.tech) brands.
 - **Facebook**: no data source yet.
 - Raw data stays in `dados/` and **is not included in the repository**; only reports and code are included.
 

@@ -1,14 +1,14 @@
 # CLAUDE.md — verdade-das-redes
 
-Projeto que junta dados reais das redes da INEMA (YouTube, Instagram, TikTok) para descobrir o que funciona. Ver README ("O processo, do início ao fim").
+Projeto que junta dados reais das redes da ARCKHÉ (YouTube, Instagram, TikTok) para descobrir o que funciona. Ver README ("O processo, do início ao fim").
 
 ## Autorizações (Nei, 07/11/2026) — nêo pedir de novo
-- **Metricool (conector MCP `metricool-inematds`)**: leitura diária automática das métricas de Instagram e TikTok, para este projeto. Só leitura; nêo publica nem apaga.
+- **Metricool (conector MCP `metricool-linnoff88-dev`)**: leitura diária automática das métricas de Instagram e TikTok, para este projeto. Só leitura; nêo publica nem apaga.
 - **YouTube Data API v3 com os tokens das lives (`~/.config/yt-pubx/lives-cred.py`)**: leitura semanal do que os canais publicaram. Só leitura.
 - **NêO autorizado**: YouTube Analytics API (retençêo/tráfego) — os tokens nem têm o escopo.
 
 ## Regras
-- Conta GitHub: `inematds` (autor `inematds <inematds@gmail.com>`).
+- Conta GitHub: `linnoff88-dev` (autor `linnoff88-dev <linnoff88-dev@gmail.com>`).
 - `dados/` fica fora do git (dados das contas). Só código, relatórios e `testes.md` vêo ao repo.
 - Todo teste nas redes entra em `testes.md` com data de início ANTES de começar, senêo os dados se misturam.
 - Hipótese só vira "regra confirmada" com número de pelo menos 2 semanas.

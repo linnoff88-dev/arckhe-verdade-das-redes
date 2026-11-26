@@ -16,7 +16,7 @@ api:
   autorizacao: ''
   etapas_autorizadas: []
   arquivo_chaves: /home/nmaldaner/projetos/wifi/.env
-  chave_nome: inemapro-api-key
+  chave_nome: ARCKHÉpro-api-key
   openai:
     autorizada: false
     autorizacao: ''
@@ -38,5 +38,5 @@ etapas:
     timeout: 900
     max_tokens: 12000
     codex_home: /home/nmaldaner/.codex-2
-    mcp_servidor: metricool-inematds
-    conta: inematds@gmail.com
+    mcp_servidor: metricool-linnoff88-dev
+    conta: linnoff88-dev@gmail.com

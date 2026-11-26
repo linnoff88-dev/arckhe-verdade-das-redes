@@ -1,20 +1,20 @@
 # La verdad de las redes
 
-[![La verdad de las redes](guia/assets/banner-es.jpg)](https://inematds.github.io/verdade-das-redes/guia/es/)
+[![La verdad de las redes](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## Qué es
 
-La verdad de las redes es un estudio abierto que reúne las cifras reales de los canales de INEMA en YouTube, Instagram y TikTok. Sirve a quienes crean contenido y quieren saber qué funciona de verdad, con datos y no con promesas de gurús. Un robot recopila las cifras todos los días y todas las semanas, reúne la misma pieza en las tres redes y genera un informe. Si solo quieres aprender, basta con leer los hallazgos; para usarlo en tus canales, necesitas Python y acceso a tus propias cuentas.
+La verdad de las redes es un estudio abierto que reúne las cifras reales de los canales de ARCKHÉ en YouTube, Instagram y TikTok. Sirve a quienes crean contenido y quieren saber qué funciona de verdad, con datos y no con promesas de gurús. Un robot recopila las cifras todos los días y todas las semanas, reúne la misma pieza en las tres redes y genera un informe. Si solo quieres aprender, basta con leer los hallazgos; para usarlo en tus canales, necesitas Python y acceso a tus propias cuentas.
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://inematds.github.io/verdade-das-redes/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
 
 ---
 
-Datos reales de 17 canales de YouTube y de las cuentas de Instagram y TikTok de INEMA, reunidos todos los días y todas las semanas,
+Datos reales de 17 canales de YouTube y de las cuentas de Instagram y TikTok de ARCKHÉ, reunidos todos los días y todas las semanas,
 para descubrir **qué funciona de verdad** en las redes sociales. Sin fórmulas, sin gurús y sin «playbook de celebridades»: cifras con fecha,
 incluidos los fracasos.
 
@@ -34,19 +34,19 @@ Informe completo: [relatorios/2026-11-07.md](relatorios/2026-11-07.md) (en portu
 
 | # | Paso | Comando | Quién |
 |---|---|---|---|
-| 1 | Recopilación diaria de Instagram y TikTok (3 marcas de Metricool, ventana de 14 días, una captura por día) | `coleta/metricool.sh` | ⚙️ timer `verdade-metricool` 06:30 → 🤖 `claude -p` con el conector `metricool-inematds` |
+| 1 | Recopilación diaria de Instagram y TikTok (3 marcas de Metricool, ventana de 14 días, una captura por día) | `coleta/metricool.sh` | ⚙️ timer `verdade-metricool` 06:30 → 🤖 `claude -p` con el conector `metricool-linnoff88-dev` |
 | 2 | Recopilación semanal de YouTube (todo lo que publicaron los canales en los últimos 60 días, con visualizaciones, likes y comentarios) | `coleta/youtube.py` | ⚙️ timer `verdade-youtube` lunes 07:00 |
 | 3 | Inventario de lo que produjo cada canal: videos por día, material recopilado (fotos, clips, imágenes satelitales) y lo que apareció en pantalla (segundos de clips reales, ilustraciones, mapas) | `~/projetos/eventosextremospub/auto/inventario.py > dados/producao/eventosextremos.jsonl` | ⚙️ se ejecuta al final del paso 2 |
 | 4 | Reunir las redes a partir de la misma pieza (el texto de Instagram/TikTok incluye el enlace de YouTube) y preparar las cifras de la semana | `coleta/junta.py` | ⚙️ se ejecuta al final del paso 2 |
 | 5 | Leer las cifras, registrar reglas confirmadas e hipótesis | `relatorios/AAAA-MM-DD.md` | 🧠 sesión con Nei |
 | 6 | Abrir o cerrar una prueba (p. ej., ≤ 4 shorts por día) con fecha de inicio y fin | `testes.md` | 🧠 sesión con Nei |
-| 7 | Convertirlo en contenido: «La verdad de las redes» de la semana (carrusel, video, tema INEMA.VIBE) | skills de video/carrusel | 🧠 + 🤖 |
+| 7 | Convertirlo en contenido: «La verdad de las redes» de la semana (carrusel, video, tema ARCKHÉ.VIBE) | skills de video/carrusel | 🧠 + 🤖 |
 
 ## Fuentes y límites
 
 - **YouTube**: YouTube Data API v3, solo lectura, con los tokens de las transmisiones en vivo de `yt-pubx`. La retención, el origen del tráfico y el CTR **no** se incluyen
   (requieren YouTube Analytics API, sin alcance en los tokens).
-- **Instagram y TikTok**: Metricool (conector `metricool-inematds`): marcas inema.tds, eventosextremos y FTD (inema.tech).
+- **Instagram y TikTok**: Metricool (conector `metricool-linnoff88-dev`): marcas ARCKHÉ.tds, eventosextremos y FTD (ARCKHÉ.tech).
 - **Facebook**: todavía no hay fuente.
 - Los datos sin procesar están en `dados/` y **no se suben al repositorio**; solo los informes y el código.
 

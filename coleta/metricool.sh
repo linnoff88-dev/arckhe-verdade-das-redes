@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Coleta diária do Instagram e do TikTok pelo conector MCP metricool-inematds (só leitura).
+# Coleta diária do Instagram e do TikTok pelo conector MCP metricool-linnoff88-dev (só leitura).
 # Autorizado pelo Nei em 07/11/2026 ("pode criar e liberar o metricool").
 # Uma chamada `claude -p` (assinatura) por marca × conjunto de métricas; janela móvel de 14 dias,
 # uma foto por dia em dados/metricool/AAAA-MM-DD/<marca>-<conjunto>.json — assim dá para ver o crescimento de cada peça.
@@ -14,9 +14,9 @@ OUT="$RAIZ/dados/metricool/$HOJE"
 mkdir -p "$OUT"
 
 # marca:nome (IDs do Metricool; descubra os seus pedindo ao Claude Code "chame getBrandSettings do conector Metricool")
-MARCAS=${VR_MARCAS:-"7797870:inema-tds 7800440:eventosextremos 7908265:ftd"}
+MARCAS=${VR_MARCAS:-"7797870:ARCKHÉ-tds 7800440:eventosextremos 7908265:ftd"}
 # nome do conector MCP do Metricool no seu Claude Code (claude mcp list)
-MCP=${VR_MCP:-metricool-inematds}
+MCP=${VR_MCP:-metricool-linnoff88-dev}
 # conjunto:métricas (a 1ª é a data, a 2ª o texto — o texto traz "No YouTube: <link>", que liga a peça entre as redes)
 CONJ=(
   "tiktok:TKPO02,TKPO05,TKPO06,TKPO07,TKPO08,TKPO09,TKPO10,TKPO11,TKPO15,TKPO16,TKPO21,TKPO03"
