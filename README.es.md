@@ -1,6 +1,6 @@
 # La verdad de las redes
 
-[![La verdad de las redes](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![La verdad de las redes](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-verdade-das-redes/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ La verdad de las redes es un estudio abierto que reúne las cifras reales de los
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-verdade-das-redes/guia/es/**
 
 ---
 

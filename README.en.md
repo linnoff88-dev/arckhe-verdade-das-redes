@@ -1,6 +1,6 @@
 # The truth about social media
 
-[![The truth about social media](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
+[![The truth about social media](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-verdade-das-redes/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,7 +10,7 @@ The truth about social media is an open study that brings together the real numb
 
 ## 📖 User guide
 
-Full guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Full guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-verdade-das-redes/guia/en/**
 
 ---
 
