@@ -1,6 +1,6 @@
 # La verdad de las redes
 
-[![La verdad de las redes](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-verdade-das-redes/guia/es/)
+[![La verdad de las redes](https://linnoff88-dev.github.io/arckhe-verdade-das-redes/guia/)](https://linnoff88-dev.github.io/arckhe-verdade-das-redes/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 

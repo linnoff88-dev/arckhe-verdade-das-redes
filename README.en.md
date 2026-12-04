@@ -1,6 +1,6 @@
 # The truth about social media
 
-[![The truth about social media](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-verdade-das-redes/guia/en/)
+[![The truth about social media](https://linnoff88-dev.github.io/arckhe-verdade-das-redes/guia/)](https://linnoff88-dev.github.io/arckhe-verdade-das-redes/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
